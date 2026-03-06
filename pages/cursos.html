@@ -2,103 +2,119 @@
 <html lang="es">
 
 <head>
-<meta charset="UTF-8">
-<title>Cursos</title>
-<link rel="stylesheet" href="../css/styles.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <title>Cursos</title>
+    <link rel="stylesheet" href="../css/styles.css">
 </head>
 
 <body>
 
-<div class="layout">
+    <h1>Gestión de Cursos</h1>
 
-<div class="sidebar">
+    <!-- ================= CURSOS ================= -->
 
-<h2>LMS</h2>
+    <form id="cursoForm">
 
-<a href="../dashboard.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
-<a class="active" href="cursos.html"><i class="fa-solid fa-book"></i> Cursos</a>
-<a href="contenidos.html"><i class="fa-solid fa-folder-open"></i> Contenidos</a>
-<a href="docentes.html"><i class="fa-solid fa-chalkboard-user"></i> Docentes</a>
-<a href="administrativos.html"><i class="fa-solid fa-user-gear"></i> Administrativos</a>
-<a href="../public/cursos.html"><i class="fa-solid fa-globe"></i> Vista Pública</a>
-<a href="../index.html"><i class="fa-solid fa-right-from-bracket"></i> Salir</a>
+        <input id="codigo" placeholder="Código">
+        <input id="nombre" placeholder="Nombre">
+        <input id="descripcion" placeholder="Descripción">
+        <input id="docente" placeholder="Código docente">
 
-</div>
+        <input id="duracion" placeholder="Duración (ej: 10 horas)">
+        <input id="etiquetas" placeholder="Etiquetas (Python, Backend)">
 
-<div class="content">
+        <select id="estado">
+            <option value="Activo">Activo</option>
+            <option value="Inactivo">Inactivo</option>
+        </select>
 
-<h1>Gestión de Cursos</h1>
+        <button type="submit">Guardar Curso</button>
 
-<div class="card">
+    </form>
 
-<form id="cursoForm">
+    <table>
 
-<input id="codigo" placeholder="Código">
-<input id="nombre" placeholder="Nombre">
-<input id="descripcion" placeholder="Descripción">
-<input id="docente" placeholder="Código docente">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Docente</th>
+                <th>Duración</th>
+                <th>Etiquetas</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
 
-<input id="duracion" placeholder="Duración (ej: 10 horas)">
-<input id="etiquetas" placeholder="Etiquetas (Python, Backend)">
+        <tbody id="tablaCursos"></tbody>
 
-<select id="estado">
-<option value="Activo">Activo</option>
-<option value="Inactivo">Inactivo</option>
-</select>
+    </table>
 
-<button>Guardar Curso</button>
 
-</form>
+    <!-- ================= MODULOS ================= -->
 
-</div>
+    <h2>Módulos</h2>
 
-<table>
+    <form id="moduloForm">
 
-<thead>
-<tr>
-<th>Código</th>
-<th>Nombre</th>
-<th>Docente</th>
-<th>Duración</th>
-<th>Etiquetas</th>
-<th>Estado</th>
-<th>Acciones</th>
-</tr>
-</thead>
+        <input id="cursoModulo" placeholder="Código curso">
+        <input id="moduloNombre" placeholder="Nombre módulo">
 
-<tbody id="tablaCursos"></tbody>
+        <button type="submit">Guardar módulo</button>
 
-</table>
+    </form>
 
-<h2>Módulos</h2>
+    <h3>Listado General de Módulos</h3>
 
-<form id="moduloForm">
+    <table>
 
-<input id="cursoModulo" placeholder="Código curso">
-<input id="moduloNombre" placeholder="Nombre módulo">
+        <thead>
+            <tr>
+                <th>Curso</th>
+                <th>Módulo</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
 
-<button>Agregar módulo</button>
+        <tbody id="tablaModulos"></tbody>
 
-</form>
+    </table>
 
-<h2>Lecciones</h2>
 
-<form id="leccionForm">
+    <!-- ================= LECCIONES ================= -->
 
-<input id="cursoLeccion" placeholder="Curso">
-<input id="moduloLeccion" placeholder="Módulo">
-<input id="titulo" placeholder="Título">
-<input id="contenido" placeholder="Contenido">
+    <h2>Lecciones</h2>
 
-<button>Agregar lección</button>
+    <form id="leccionForm">
 
-</form>
+        <input id="cursoLeccion" placeholder="Curso">
+        <input id="moduloLeccion" placeholder="Módulo">
+        <input id="titulo" placeholder="Título">
+        <input id="contenido" placeholder="Contenido">
 
-</div>
-</div>
+        <button type="submit">Agregar lección</button>
 
-<script src="../js/cursos.js"></script>
+    </form>
+
+    <h3>Listado de Lecciones</h3>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Curso</th>
+                <th>Módulo</th>
+                <th>Título</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody id="tablaLecciones"></tbody>
+
+    </table>
+
+    <script src="../js/cursos.js"></script>
 
 </body>
+
 </html>
